@@ -1,0 +1,11 @@
+
+{
+  "name": "Vexel AI",
+  "short_name": "Vexel",
+  "description": "Your personal AI assistant",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f9f9fb",
+  "theme_color": "#f9f9fb"
+}
