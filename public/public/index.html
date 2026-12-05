@@ -1,20 +1,24 @@
-!DOCTYPE html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vexel AI</title>
+
   <style>
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, Helvetica, Arial, sans-serif;
+      font-weight: 700;
     }
 
     body {
-      background-color: #f9f9fb;
-      color: #1f2937;
+      background: #000000;
+      color: #ffffff;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -30,25 +34,28 @@
       gap: 24px;
     }
 
-    /* Header */
+    /* HEADER */
+
     .header {
       text-align: center;
       margin-bottom: 8px;
     }
 
     .header h1 {
-      font-size: 28px;
-      font-weight: 600;
-      color: #111827;
+      font-size: 32px;
+      font-weight: 900;
+      color: #ffffff;
       margin-bottom: 6px;
+      letter-spacing: 1px;
     }
 
     .header p {
       font-size: 15px;
-      color: #6b7280;
+      color: #999999;
     }
 
-    /* Quick Cards */
+    /* QUICK CARDS */
+
     .cards {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -56,42 +63,41 @@
     }
 
     .card {
-      background: #ffffff;
-      border: 1px solid #e5e7eb;
+      background: #101010;
+      border: 1px solid #292929;
       border-radius: 12px;
       padding: 16px;
       text-align: left;
-      transition: border-color 0.2s, box-shadow 0.2s;
       cursor: pointer;
+      transition: 0.2s;
     }
 
     .card:hover {
-      border-color: #d1d5db;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      border-color: #777777;
+      transform: translateY(-2px);
     }
 
     .card-title {
       font-size: 14px;
-      font-weight: 600;
-      color: #374151;
-      margin-bottom: 4px;
+      color: #ffffff;
+      margin-bottom: 5px;
     }
 
     .card-desc {
       font-size: 12px;
-      color: #6b7280;
-      line-height: 1.4;
+      color: #999999;
+      line-height: 1.5;
     }
 
-    /* Chat Area */
+    /* CHAT AREA */
+
     .chat-card {
-      background: #ffffff;
-      border: 1px solid #e5e7eb;
+      background: #080808;
+      border: 1px solid #252525;
       border-radius: 16px;
       display: flex;
       flex-direction: column;
       height: 480px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
       overflow: hidden;
     }
 
@@ -105,114 +111,253 @@
     }
 
     .message {
-      max-width: 82%;
-      padding: 12px 16px;
+      max-width: 85%;
+      padding: 13px 16px;
       border-radius: 14px;
       font-size: 14px;
-      line-height: 1.5;
+      line-height: 1.6;
+      font-weight: 800;
       word-wrap: break-word;
+      white-space: pre-wrap;
     }
 
     .message.bot {
-      background-color: #f3f4f6;
-      color: #1f2937;
+      background: #171717;
+      color: #ffffff;
       align-self: flex-start;
       border-bottom-left-radius: 4px;
     }
 
     .message.user {
-      background-color: #2563eb;
+      background: #292929;
       color: #ffffff;
       align-self: flex-end;
       border-bottom-right-radius: 4px;
     }
 
-    /* Input Bar */
+    /* COPY AND SHARE */
+
+    .message-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .action-btn {
+      background: #252525;
+      border: 1px solid #404040;
+      color: #ffffff;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .action-btn:hover {
+      background: #383838;
+    }
+
+    /* INPUT AREA */
+
     .input-area {
       padding: 16px;
-      border-top: 1px solid #e5e7eb;
+      border-top: 1px solid #252525;
       display: flex;
       gap: 10px;
-      background: #ffffff;
+      background: #080808;
     }
 
     input[type="text"] {
       flex: 1;
-      border: 1px solid #d1d5db;
+      min-width: 0;
+      background: #171717;
+      color: #ffffff;
+      border: 1px solid #333333;
       border-radius: 10px;
       padding: 12px 16px;
       font-size: 14px;
+      font-weight: 700;
       outline: none;
-      transition: border-color 0.2s;
+    }
+
+    input[type="text"]::placeholder {
+      color: #777777;
     }
 
     input[type="text"]:focus {
-      border-color: #2563eb;
+      border-color: #777777;
     }
 
-    button {
-      background-color: #2563eb;
-      color: #ffffff;
+    /* RAINBOW SEND BUTTON */
+
+    .send-btn {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
       border: none;
       border-radius: 10px;
       padding: 12px 20px;
+      color: #ffffff;
       font-size: 14px;
-      font-weight: 500;
+      font-weight: 900;
       cursor: pointer;
-      transition: background-color 0.2s;
+
+      background: linear-gradient(
+        90deg,
+        #ff0000,
+        #ff8800,
+        #ffee00,
+        #00cc44,
+        #0088ff,
+        #9900ff,
+        #ff0088,
+        #ff0000
+      );
+
+      background-size: 300% 300%;
+      animation: rainbow 4s linear infinite;
     }
 
-    button:hover {
-      background-color: #1d4ed8;
+    .send-btn:hover {
+      filter: brightness(1.2);
+    }
+
+    @keyframes rainbow {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
     }
 
     .footer-note {
       text-align: center;
       font-size: 12px;
-      color: #9ca3af;
+      color: #666666;
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: 24px 12px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .chat-card {
+        height: 65vh;
+        min-height: 400px;
+      }
+
+      .chat-box {
+        padding: 15px;
+      }
+
+      .message {
+        max-width: 92%;
+      }
+
+      .input-area {
+        padding: 10px;
+      }
+
+      .send-btn {
+        padding: 12px 14px;
+      }
     }
   </style>
 </head>
+
 <body>
 
   <div class="container">
+
     <div class="header">
       <h1>Vexel</h1>
       <p>How can I help you today?</p>
     </div>
 
     <div class="cards">
-      <div class="card" onclick="setInput('Give me tips for gaming strategy')">
+
+      <div class="card"
+        onclick="setInput('Give me tips for gaming strategy')">
         <div class="card-title">Gaming</div>
-        <div class="card-desc">Tips, strategies, and gameplay guidance.</div>
+        <div class="card-desc">
+          Tips, strategies, and gameplay guidance.
+        </div>
       </div>
-      <div class="card" onclick="setInput('Help me brainstorm video ideas')">
+
+      <div class="card"
+        onclick="setInput('Help me brainstorm video ideas')">
         <div class="card-title">Content Creation</div>
-        <div class="card-desc">Ideas, titles, and video scripts.</div>
+        <div class="card-desc">
+          Ideas, titles, and video scripts.
+        </div>
       </div>
-      <div class="card" onclick="setInput('Explain a complex topic simply')">
+
+      <div class="card"
+        onclick="setInput('Explain a complex topic simply')">
         <div class="card-title">Assistant</div>
-        <div class="card-desc">Ask questions and explore concepts.</div>
+        <div class="card-desc">
+          Ask questions and explore concepts.
+        </div>
       </div>
+
     </div>
 
     <div class="chat-card">
+
       <div class="chat-box" id="chatBox">
-        <div class="message bot">Hello! How can I assist you today?</div>
+
+        <div class="message bot">
+          <div class="message-text">
+            Hello! How can I assist you today?
+          </div>
+          <div class="message-actions">
+            <button class="action-btn"
+              onclick="copyMessage(this)">Copy</button>
+            <button class="action-btn"
+              onclick="shareMessage(this)">Share</button>
+          </div>
+        </div>
+
       </div>
+
       <div class="input-area">
-        <input type="text" id="userInput" placeholder="Message Vexel..." onkeydown="handleKey(event)" />
-        <button onclick="sendMessage()">Send</button>
+
+        <input
+          type="text"
+          id="userInput"
+          placeholder="Message Vexel..."
+          onkeydown="handleKey(event)"
+        />
+
+        <button class="send-btn" onclick="sendMessage()">
+          Send
+        </button>
+
       </div>
+
     </div>
 
-    <div class="footer-note">Vexel may produce inaccurate information.</div>
+    <div class="footer-note">
+      Vexel may produce inaccurate information.
+    </div>
+
   </div>
 
   <script>
+
     function setInput(text) {
-      document.getElementById('userInput').value = text;
-      document.getElementById('userInput').focus();
+      const input = document.getElementById('userInput');
+      input.value = text;
+      input.focus();
     }
 
     function handleKey(event) {
@@ -221,42 +366,153 @@
       }
     }
 
+    function getMessageText(button) {
+      return button.closest('.message')
+        .querySelector('.message-text').textContent;
+    }
+
+    async function copyMessage(button) {
+      const text = getMessageText(button);
+
+      try {
+        await navigator.clipboard.writeText(text);
+        button.textContent = 'Copied!';
+        setTimeout(() => {
+          button.textContent = 'Copy';
+        }, 1500);
+      } catch (err) {
+        const area = document.createElement('textarea');
+        area.value = text;
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand('copy');
+        area.remove();
+
+        button.textContent = 'Copied!';
+        setTimeout(() => {
+          button.textContent = 'Copy';
+        }, 1500);
+      }
+    }
+
+    async function shareMessage(button) {
+      const text = getMessageText(button);
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: 'Vexel AI',
+            text: text
+          });
+        } catch (err) {
+          if (err.name !== 'AbortError') {
+            alert('Unable to share this message.');
+          }
+        }
+      } else {
+        try {
+          await navigator.clipboard.writeText(text);
+          button.textContent = 'Copied to share!';
+          setTimeout(() => {
+            button.textContent = 'Share';
+          }, 1500);
+        } catch (err) {
+          alert('Sharing is not supported here.');
+        }
+      }
+    }
+
+    function addBotActions(botMsg, reply) {
+      const text = document.createElement('div');
+      text.className = 'message-text';
+      text.textContent = reply;
+
+      const actions = document.createElement('div');
+      actions.className = 'message-actions';
+
+      const copyBtn = document.createElement('button');
+      copyBtn.className = 'action-btn';
+      copyBtn.textContent = 'Copy';
+      copyBtn.onclick = function() {
+        copyMessage(this);
+      };
+
+      const shareBtn = document.createElement('button');
+      shareBtn.className = 'action-btn';
+      shareBtn.textContent = 'Share';
+      shareBtn.onclick = function() {
+        shareMessage(this);
+      };
+
+      actions.appendChild(copyBtn);
+      actions.appendChild(shareBtn);
+
+      botMsg.replaceChildren(text, actions);
+    }
+
     async function sendMessage() {
+
       const input = document.getElementById('userInput');
       const chatBox = document.getElementById('chatBox');
       const text = input.value.trim();
 
       if (!text) return;
 
-      // Add user message
+      // USER MESSAGE
+
       const userMsg = document.createElement('div');
       userMsg.className = 'message user';
       userMsg.textContent = text;
+
       chatBox.appendChild(userMsg);
 
       input.value = '';
       chatBox.scrollTop = chatBox.scrollHeight;
 
-      // Add thinking placeholder
+      // THINKING MESSAGE
+
       const botMsg = document.createElement('div');
       botMsg.className = 'message bot';
       botMsg.textContent = 'Thinking...';
+
       chatBox.appendChild(botMsg);
       chatBox.scrollTop = chatBox.scrollHeight;
 
       try {
-       const response = await fetch('/chat', {
+
+        const response = await fetch('/chat', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ message: text })
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            message: text
+          })
         });
+
+        if (!response.ok) {
+          throw new Error('Server error');
+        }
+
         const data = await response.json();
-        botMsg.textContent = data.reply || "Sorry, I couldn't process that.";
+
+        addBotActions(
+          botMsg,
+          data.reply || "Sorry, I couldn't process that."
+        );
+
       } catch (err) {
-        botMsg.textContent = "Error connecting to server.";
+
+        addBotActions(
+          botMsg,
+          "Error connecting to server."
+        );
+
       }
+
       chatBox.scrollTop = chatBox.scrollHeight;
     }
+
   </script>
 
 </body>
